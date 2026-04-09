@@ -1,0 +1,33 @@
+module testbench;
+
+reg i0, i1, i2, i3;
+reg [1:0] sel;
+wire y;
+
+mux4to1 uut(i0, i1, i2, i3, sel, y);
+
+initial begin
+    $display("i0 i1 i2 i3 sel | y");
+
+    // Try different combinations
+    i0=0; i1=1; i2=0; i3=1;
+
+    for (int s = 0; s < 4; s++) begin
+        sel = s;
+        #1;
+        $display("%b  %b  %b  %b   %b  | %b", i0, i1, i2, i3, sel, y);
+    end
+
+    // More testing
+    i0=1; i1=0; i2=1; i3=0;
+
+    for (int s = 0; s < 4; s++) begin
+        sel = s;
+        #1;
+        $display("%b  %b  %b  %b   %b  | %b", i0, i1, i2, i3, sel, y);
+    end
+
+    $finish;
+end
+
+endmodule
